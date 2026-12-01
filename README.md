@@ -45,16 +45,16 @@ Success rate:
 |---|---|---|
 | Classical PI (tuned) | 95.3% ± 1.9% | 96.7% ± 0.8% |
 | Classical PI + PPO residual (3 seeds) | 99.0% ± 0.8% | 97.9% ± 1.9% |
-| Pure PPO (3 seeds) | to do | to do |
-| Pure PPO + curriculum (3 seeds) | to do | to do |
+| Pure PPO (3 seeds) | 0.3% ± 0.4% | 0.5% ± 0.7% |
+| Pure PPO + curriculum (3 seeds) | 0.7% ± 0.9% | 1.4% ± 1.2% |
 
 Steps to the goal, against the classical controller:
 
 | Controller | Nominal steps | Nominal speedup | Perturbed steps | Perturbed speedup |
 |---|---|---|---|---|
 | Classical PI + PPO residual (3 seeds) | 107 → 61 ± 7 | 40% | 115 → 73 ± 12 | 38% |
-| Pure PPO (3 seeds) | to do | | | |
-| Pure PPO + curriculum (3 seeds) | to do | | | |
+| Pure PPO (3 seeds) | – | – | – | – |
+| Pure PPO + curriculum (3 seeds) | – | – | – | – |
 
 Each cell is the mean over that controller's evaluations, ± their standard
 deviation. Steps are 0.05 s each and are only compared on episodes both
@@ -68,6 +68,12 @@ accuracy at nominal (all 9 evaluations at 98% or above, against 94–97.5% for
 the classical controller); under perturbation the two are within each other's
 spread. Most of the residual's spread comes from one seed, which settled on a
 slower policy (about 90 steps under perturbation, against 65 for the other two).
+
+Pure PPO, with the same 5M steps, doesn't learn the task: it solves at most a
+few episodes per 200, too few for a step comparison. The curriculum helps
+during training (33–50% success on the enlarged zone), but only one seed got
+the zone below 10 cm, and none came close to the real 1 cm. Starting from the
+classical controller is what makes the problem learnable in this budget.
 
 ## How it works
 
